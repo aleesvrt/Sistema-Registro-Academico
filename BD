@@ -1,0 +1,48 @@
+// EJEMPLO BD
+CREATE DATABASE BdProyecAlgoritmo;
+USE BdProyecAlgoritmo;
+
+CREATE TABLE IF NOT EXISTS alumno (
+  id_alumno INT AUTO_INCREMENT PRIMARY KEY,
+  codigo VARCHAR(10) NOT NULL UNIQUE, 
+  nombres VARCHAR(100) NOT NULL,
+  apellidos VARCHAR(100) NOT NULL,
+  dni VARCHAR(12) NOT NULL UNIQUE,
+  edad INT,
+  celular VARCHAR(20),
+  estado TINYINT NOT NULL DEFAULT 0 
+);
+
+CREATE TABLE IF NOT EXISTS curso (
+  id_curso INT AUTO_INCREMENT PRIMARY KEY,
+  codigo VARCHAR(4) NOT NULL UNIQUE, 
+  asignatura VARCHAR(150) NOT NULL,
+  ciclo VARCHAR(20),
+  creditos INT,
+  horas INT
+);
+
+CREATE TABLE IF NOT EXISTS matricula (
+  id_matricula INT AUTO_INCREMENT PRIMARY KEY,
+  codigo VARCHAR(12) NOT NULL UNIQUE, 
+  id_alumno INT NOT NULL,
+  id_curso INT NOT NULL,
+  fecha_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  estado TINYINT NOT NULL DEFAULT 1, 
+  FOREIGN KEY (id_alumno) REFERENCES alumno(id_alumno) ON DELETE CASCADE,
+  FOREIGN KEY (id_curso) REFERENCES curso(id_curso) ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS retiro (
+  id_retiro INT AUTO_INCREMENT PRIMARY KEY,
+  codigo VARCHAR(12) NOT NULL UNIQUE,
+  id_matricula INT NOT NULL,
+  fecha_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (id_matricula) REFERENCES matricula(id_matricula) ON DELETE CASCADE
+);
+
+INSERT INTO alumno (codigo, nombres, apellidos, dni, edad, celular, estado) VALUES
+('A0001','Juan','Pérez','12345678',20,'987654321',0);
+
+INSERT INTO curso (codigo, asignatura, ciclo, creditos, horas) VALUES
+('C001','Programación I','2025-I',4,6);
